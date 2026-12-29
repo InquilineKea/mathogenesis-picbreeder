@@ -1,0 +1,11 @@
+{
+  "name": "mathogenesis-picbreeder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/verify.test.js",
+    "build:standalone": "node scripts/build-standalone.js"
+  }
+}

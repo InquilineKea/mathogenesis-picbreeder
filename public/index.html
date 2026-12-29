@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathogenesis Picbreeder v2 — Compositional Operator &amp; Neuro-Topological Evolution</title>
+  <meta name="description" content="Open-ended evolution of exact matrix operator trees (Hodge, Dirac, SO(2) cellular sheaf, Forman-Ricci, Sinkhorn OT, non-normal resolvents) paired with a HyperNEAT cochain readout, Pearl do-calculus, Gaussian O-information, and equal-budget QD benchmarks.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d131b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f3ca82' stroke-width='2.4'/%3E%3Cpolygon points='16,6 25,22 7,22' fill='none' stroke='%238ee8d2' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="site-crumb-nav" aria-label="Alex K. Chen research navigation">
+    <a href="https://thealexkchen.github.io/" class="crumb-home">Alex K. Chen</a>
+    <a href="https://thealexkchen.github.io/project-index.html">Projects</a>
+    <a href="https://thealexkchen.github.io/guided-experiments.html">Fieldbook</a>
+    <a href="https://thealexkchen.github.io/open-endedness.html">Open-Endedness</a>
+    <a href="https://thealexkchen.github.io/notes/mathogenesis">Mathogenesis Note</a>
+    <a href="https://thealexkchen.github.io/notes/controlled-access-to-possibility-pseudospectra">Pseudospectra Note</a>
+  </nav>
+
+  <div class="app-shell">
+    <header class="studio-header">
+      <div class="brand-block">
+        <p class="eyebrow">Open-Ended Operator Evolution · Signals × Hodge × Ricci × OT × Petri × Neuro-Topology</p>
+        <h1 class="studio-title">Mathogenesis Picbreeder</h1>
+      </div>
+      <div class="header-actions">
+        <span id="badge-generation" class="stat-badge" title="Current evolutionary generation">Gen 0</span>
+        <span id="badge-operators" class="stat-badge" title="Spatial readout primitives plus user-encapsulated macro-operators">21 ops</span>
+        <span id="badge-archive-count" class="stat-badge" title="Recorded stepping stones in archive">12 stones</span>
+        <button id="btn-play-pause" type="button" class="btn btn-ghost" aria-pressed="true" title="Pause or resume live dynamics">Pause</button>
+        <button id="btn-sonify" type="button" class="btn btn-ghost" aria-pressed="false" title="Toggle harmonic sonification of active specimen">♪ Audio</button>
+        <button id="btn-clear-saved" type="button" class="btn btn-ghost" title="Clear saved archive, macros, generation, and notes from local storage">Clear Saved</button>
+        <button id="btn-theme-toggle" type="button" class="btn btn-ghost" title="Switch between obsidian dark and parchment light themes">Light</button>
+      </div>
+    </header>
+
+    <nav class="studio-tabs" role="tablist" aria-label="Studio workspaces">
+      <button id="tab-btn-breeder" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-breeder" data-tab="breeder">Breeding Field</button>
+      <button id="tab-btn-microscope" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-microscope" data-tab="microscope">Deep Microscope</button>
+      <button id="tab-btn-qd-atlas" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-qd-atlas" data-tab="qd-atlas">Polychromic QD Atlas</button>
+      <button id="tab-btn-lineage" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-lineage" data-tab="lineage">Phylogenetic Tree</button>
+      <button id="tab-btn-benchmark" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-benchmark" data-tab="benchmark">Search Benchmark &amp; Scope</button>
+    </nav>
+
+    <main class="studio-main">
+      <!-- ==================== TAB 1: BREEDING FIELD ==================== -->
+      <section id="tab-breeder" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-breeder">
+        <div class="control-strip">
+          <div class="parent-dock-wrap">
+            <span class="ctrl-label">Parents</span>
+            <div id="parent-dock" class="parent-dock" aria-live="polite">
+              <span class="dock-empty">Click 1–4 specimens below to select parents</span>
+            </div>
+            <button id="btn-clear-parents" type="button" class="btn btn-small btn-ghost">Clear</button>
+          </div>
+
+          <div class="breed-controls">
+            <label class="select-group">
+              <span class="ctrl-label">Composition</span>
+              <select id="select-composition">
+                <option value="auto">Auto Polychromic Clutch</option>
+                <option value="cospan_gluing">Open Petri Cospan A ⊕∂ B</option>
+                <option value="commutator">Operator Commutator [A, B]</option>
+                <option value="resolvent_loop">Resolvent Feedback A(I−γBA)⁻¹</option>
+                <option value="triadic_gate">Jordan / Triadic Gate ½{A,B}</option>
+                <option value="neat_homologous">NEAT Homologous Crossover</option>
+              </select>
+            </label>
+
+            <label class="select-group">
+              <span class="ctrl-label">Curiosity</span>
+              <select id="select-curiosity">
+                <option value="polychromic">Polychromic Mix</option>
+                <option value="hunter">Hunter · Local Spectral</option>
+                <option value="busybody">Busybody · Wide Entropy</option>
+                <option value="dancer">Dancer · Topological Bridge</option>
+              </select>
+            </label>
+
+            <label class="select-group">
+              <span class="ctrl-label">Substrate</span>
+              <select id="select-substrate-filter">
+                <option value="inherit">Coevolve / Inherit</option>
+                <option value="connectome">Cortical Connectome</option>
+                <option value="kagome">Twisted Kagome</option>
+                <option value="spin_ice">Frustrated Spin Ice</option>
+                <option value="catalytic_bridges">Catalytic Bridges</option>
+                <option value="morphogenetic_sheet">Bioelectric Tissue</option>
+                <option value="byssus_multiplex">Mussel-Byssus Multiplex</option>
+              </select>
+            </label>
+
+            <button id="btn-evolve" type="button" class="btn btn-primary">Breed Next Generation</button>
+            <button id="btn-random-clutch" type="button" class="btn btn-ghost" title="Reset to 12 new Founding Archetypes">Founders</button>
+          </div>
+        </div>
+
+        <p class="hint-line">
+          Click cards to pick parents (<strong>P1</strong>, <strong>P2</strong>…), then press <strong>Breed Next Generation</strong> or <kbd>Space</kbd>. Each specimen evolves both a <strong>real matrix operator tree</strong> (Hodge, Forman–Ricci, Sinkhorn OT, SO(2) sheaf, weak-tie shear, Mori–Zwanzig memory) and a spatial readout DAG of hand-made wave formulas <em>inspired by</em> the named operators, advected along live edge flows.
+        </p>
+
+        <div id="breeder-grid" class="breeder-grid" aria-label="Evolving specimen population"></div>
+      </section>
+
+      <!-- ==================== TAB 2: DEEP MICROSCOPE ==================== -->
+      <section id="tab-microscope" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-microscope">
+        <div class="micro-top">
+          <div class="micro-hero-card">
+            <div class="micro-canvas-wrap">
+              <canvas id="micro-canvas" width="520" height="390" aria-label="Live simplicial operator field visualization"></canvas>
+              <div id="micro-hover-tip" class="canvas-tip hidden" role="status"></div>
+            </div>
+            <div class="micro-canvas-meta">
+              <span id="micro-substrate-tag" class="tag-pill">Connectome</span>
+              <span id="micro-betti-tag" class="tag-pill mono">β₀=1 · β₁=3 · β₂=0</span>
+              <span id="micro-hodge-tag" class="tag-pill mono">Curl 0% · Harm 0%</span>
+              <span id="micro-obstruction-tag" class="tag-pill mono">H⁰ λ_min(L_ℱ)=0.000</span>
+            </div>
+          </div>
+
+          <div class="micro-meta-card">
+            <div class="micro-title-row">
+              <input id="input-specimen-name" type="text" class="specimen-name-input" aria-label="Specimen name" maxlength="64">
+              <span id="micro-gen-badge" class="stat-badge">Gen 0</span>
+            </div>
+            <div class="symbolic-box">
+              <span class="ctrl-label">Integrated Discrete Operator ODE (exact finite-dimensional dynamics)</span>
+              <code id="micro-symbolic-law" class="symbolic-eq"></code>
+            </div>
+            <div class="symbolic-box">
+              <span class="ctrl-label">Spatial Canvas Projection (HyperNEAT / CPPN cochain readout)</span>
+              <code id="micro-readout-law" class="symbolic-eq muted-eq"></code>
+            </div>
+            <label class="field-note-label">
+              <span class="ctrl-label">Research Field Note</span>
+              <input id="input-specimen-note" type="text" placeholder="Record why this stepping stone matters (exaptation idea, motif, anomaly)..." maxlength="200">
+            </label>
+
+            <div class="micro-descriptor-strip" id="micro-descriptor-strip"></div>
+
+            <div class="intervention-panel">
+              <div class="intervene-buttons">
+                <button id="btn-intervene-impulse" type="button" class="btn btn-teal">do(u) Bridge Impulse</button>
+                <button id="btn-intervene-causal" type="button" class="btn btn-teal">Pearl do(xᵢ) vs E[x|xᵢ]</button>
+                <button id="btn-intervene-siphon" type="button" class="btn btn-coral">Drain / Rescue Siphon</button>
+                <button id="btn-probe-evolvability" type="button" class="btn btn-amber">Probe Evolvability E_ε</button>
+                <button id="btn-micro-bookmark" type="button" class="btn btn-ghost">★ Save Stone</button>
+                <button id="btn-encapsulate-macro" type="button" class="btn btn-ghost">Encapsulate Primitive</button>
+                <button id="btn-breed-from-here" type="button" class="btn btn-primary">Spawn 12 Offspring</button>
+              </div>
+
+              <div class="intervene-sliders">
+                <label class="slider-group">
+                  <div class="slider-head">
+                    <span>Kosko Adaptive Noise σ</span>
+                    <output id="out-kosko-noise" class="mono">0.36</output>
+                  </div>
+                  <input id="slider-kosko-noise" type="range" min="0" max="1.5" step="0.02" value="0.36">
+                </label>
+
+                <label class="slider-group">
+                  <div class="slider-head">
+                    <span>Ghrist Sheaf Twist θ (rad)</span>
+                    <output id="out-sheaf-twist" class="mono">0.48</output>
+                  </div>
+                  <input id="slider-sheaf-twist" type="range" min="0" max="3.14" step="0.02" value="0.48">
+                </label>
+
+                <label class="select-group exapt-select">
+                  <span class="ctrl-label">MathPOET Exaptation Substrate</span>
+                  <select id="select-exapt-substrate">
+                    <option value="connectome">Cortical–Thalamic Connectome</option>
+                    <option value="kagome">Twisted Kagome Flat-Band</option>
+                    <option value="spin_ice">Frustrated Plaquette Spin Ice</option>
+                    <option value="catalytic_bridges">Inquiline Catalytic Bridges</option>
+                    <option value="morphogenetic_sheet">Levin Bioelectric Tissue</option>
+                    <option value="byssus_multiplex">Mussel-Byssus Hierarchical Multiplex</option>
+                  </select>
+                </label>
+              </div>
+              <div id="exapt-delta-table" class="exapt-delta hidden"></div>
+              <div id="causal-compare-box" class="exapt-delta hidden"></div>
+              <div id="evolvability-box" class="exapt-delta hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagnostics-grid">
+          <article class="diag-card">
+            <header class="diag-head">
+              <h2>Hodge–Helmholtz, Sheaf &amp; Ricci Spectra</h2>
+              <span id="diag-hodge-meta" class="mono muted-sm"></span>
+            </header>
+            <svg id="svg-hodge-panel" class="diag-svg" viewBox="0 0 540 245" role="img" aria-label="Hodge-Helmholtz decomposition, Forman-Ricci curvature, and Laplacian spectra"></svg>
+          </article>
+
+          <article class="diag-card">
+            <header class="diag-head">
+              <h2>Pseudospectrum, ‖eᴬᵗ‖₂ vs Normal &amp; Kosko SR</h2>
+              <span id="diag-signals-meta" class="mono muted-sm"></span>
+            </header>
+            <svg id="svg-signals-panel" class="diag-svg" viewBox="0 0 540 245" role="img" aria-label="Complex pseudospectrum heatmap, exact matrix exponential transient norm vs equal-spectrum normal control, and Kosko stochastic resonance analytic approximation"></svg>
+          </article>
+
+          <article class="diag-card">
+            <header class="diag-head">
+              <h2>Compositional Open Petri Cospan</h2>
+              <span id="diag-petri-meta" class="mono muted-sm"></span>
+            </header>
+            <svg id="svg-petri-panel" class="diag-svg interactive-svg" viewBox="0 0 540 285" role="img" aria-label="Open Petri net with input and output boundaries; click any place to inject a token"></svg>
+            <p class="diag-foot">Click any place circle to inject <code>do(+1 token)</code>. Dashed amber ring = siphon; teal ring = trap; dot-head = inhibitor; open-dot = catalytic read.</p>
+          </article>
+
+          <article class="diag-card">
+            <header class="diag-head">
+              <h2>Bassett Neuro-Topology, MaxEnt &amp; O-Info</h2>
+              <span id="diag-bassett-meta" class="mono muted-sm"></span>
+            </header>
+            <svg id="svg-bassett-panel" class="diag-svg" viewBox="0 0 540 245" role="img" aria-label="Modal controllability, clique filtration Betti curves, simplicial MaxEnt energy basins, and Gaussian O-information"></svg>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: POLYCHROMIC QD ATLAS ==================== -->
+      <section id="tab-qd-atlas" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-qd-atlas">
+        <div class="control-strip">
+          <div class="breed-controls">
+            <label class="select-group">
+              <span class="ctrl-label">Janusian Tension Preset</span>
+              <select id="select-janusian-preset">
+                <option value="custom">Custom Axes</option>
+                <option value="curl_vs_gain">Curl Circulation ↔ Non-Normal Gain</option>
+                <option value="bridge_vs_sheaf">Weak-Tie Bridge Flow ↔ Sheaf H⁰ Gap</option>
+                <option value="synergy_vs_modal">Synergy / Entropy ↔ Modal Spread</option>
+                <option value="kosko_vs_slope">Kosko SR Gain ↔ Aperiodic Slope χ</option>
+              </select>
+            </label>
+            <label class="select-group">
+              <span class="ctrl-label">X Axis Descriptor</span>
+              <select id="select-qd-x"></select>
+            </label>
+            <label class="select-group">
+              <span class="ctrl-label">Y Axis Descriptor</span>
+              <select id="select-qd-y"></select>
+            </label>
+            <button id="btn-breed-qd-front" type="button" class="btn btn-primary">Cross-Breed Distant Elites</button>
+          </div>
+          <div class="qd-stats">
+            <span id="qd-stat-coverage" class="stat-badge">0% illuminated</span>
+            <span id="qd-stat-novelty" class="stat-badge">ρ = 0.00</span>
+            <span id="qd-stat-pareto" class="stat-badge">0 ◆ Pareto</span>
+            <span id="qd-stat-macros" class="stat-badge">0 macros</span>
+          </div>
+        </div>
+
+        <div class="qd-layout">
+          <div class="qd-grid-wrap">
+            <div class="qd-y-label" id="qd-y-axis-title">Non-Normal Gain &amp; S(ω) ↑</div>
+            <div class="qd-matrix-outer">
+              <div id="qd-heatmap" class="qd-heatmap" role="grid" aria-label="8 by 8 MAP-Elites quality diversity map"></div>
+              <div class="qd-x-label" id="qd-x-axis-title">Hodge Curl Share →</div>
+            </div>
+          </div>
+
+          <aside class="qd-inspector">
+            <div id="qd-cell-detail" class="qd-detail-card">
+              <h2>Select an illuminated cell</h2>
+              <p class="muted">Click any filled cell in the MAP-Elites archive to inspect its behavioral coordinates, lineage, and exact matrix operator tree. <strong>◆</strong> marks non-dominated Pareto cells along the selected Janusian axes.</p>
+            </div>
+            <div class="macro-registry-card">
+              <h3>Encapsulated Macro-Primitives</h3>
+              <ul id="macro-list" class="macro-list">
+                <li class="muted">None yet — encapsulate any specimen in the Deep Microscope to add reusable primitives to evolution.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PHYLOGENETIC TREE & I/O ==================== -->
+      <section id="tab-lineage" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-lineage">
+        <div class="lineage-layout">
+          <div class="lineage-canvas-card">
+            <header class="diag-head">
+              <h2>Evolutionary Family Tree (Ancestry DAG)</h2>
+              <span id="lineage-meta" class="mono muted-sm">0 specimens</span>
+            </header>
+            <div class="lineage-svg-scroll">
+              <svg id="svg-lineage-tree" class="lineage-svg" viewBox="0 0 920 420" role="img" aria-label="Phylogenetic ancestor-descendant graph"></svg>
+            </div>
+            <p class="diag-foot">Click any specimen node to inspect it in the Deep Microscope. Amber border marks ★ bookmarked stepping stones; lines connect parents across crossover laws.</p>
+          </div>
+
+          <div class="io-card">
+            <h2>Reproducible Genome &amp; Permalink I/O</h2>
+            <p class="muted">Export or import the active specimen or full stepping-stone archive as portable JSON, or copy a direct URL hash permalink.</p>
+            <div class="io-buttons">
+              <button id="btn-export-json" type="button" class="btn btn-ghost">Export Specimen JSON</button>
+              <button id="btn-export-archive" type="button" class="btn btn-ghost">Export Full Archive</button>
+              <button id="btn-import-json" type="button" class="btn btn-teal">Import JSON</button>
+              <button id="btn-copy-permalink" type="button" class="btn btn-amber">Copy Permalink</button>
+            </div>
+            <textarea id="textarea-genome-io" class="io-textarea mono" rows="12" placeholder="Paste exported specimen JSON or archive JSON here..."></textarea>
+            <p id="io-status" class="mono muted-sm" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: SEARCH BENCHMARK & SCOPE ==================== -->
+      <section id="tab-benchmark" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-benchmark">
+        <div class="control-strip">
+          <div class="breed-controls">
+            <label class="select-group">
+              <span class="ctrl-label">Random Seed</span>
+              <input id="input-bench-seed" type="number" min="1" max="999999" value="2026" class="bench-input mono">
+            </label>
+            <label class="select-group">
+              <span class="ctrl-label">Evaluation Budget (equal across methods)</span>
+              <select id="select-bench-budget">
+                <option value="36">36 evaluations</option>
+                <option value="48" selected>48 evaluations</option>
+                <option value="72">72 evaluations</option>
+              </select>
+            </label>
+            <button id="btn-run-benchmark" type="button" class="btn btn-primary">Run Equal-Budget Comparison</button>
+            <button id="btn-load-bench-elites" type="button" class="btn btn-teal" disabled>Load QD Elites into Breeder</button>
+          </div>
+          <div class="qd-stats">
+            <span id="bench-status-badge" class="stat-badge">Ready</span>
+          </div>
+        </div>
+
+        <div class="bench-layout">
+          <article class="diag-card">
+            <header class="diag-head">
+              <h2>QD Niche Coverage vs. Evaluations (Exact Same Budget)</h2>
+              <span id="bench-axes-meta" class="mono muted-sm">8×8 grid · MCC rejections counted</span>
+            </header>
+            <svg id="svg-benchmark-curves" class="diag-svg" viewBox="0 0 540 245" role="img" aria-label="Equal-budget coverage curves for Random Viable, Greedy Scalar, Novelty k-NN, and Polychromic QD"></svg>
+            <div class="bench-table-wrap">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Coverage</th>
+                    <th>10D Dispersion</th>
+                    <th>Pareto ◆</th>
+                    <th>Peak Target</th>
+                    <th>Viable Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-benchmark-results">
+                  <tr><td colspan="6" class="muted">Click <strong>Run Equal-Budget Comparison</strong> to compare all four search algorithms from the exact same 6 seeded founding specimens.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="diag-card">
+            <header class="diag-head">
+              <h2>Mathematical Scope &amp; Limitations Ledger</h2>
+              <span class="mono muted-sm">Exact vs. Heuristic Boundaries</span>
+            </header>
+            <table class="audit-table scope-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>What is actually computed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Hodge, Dirac &amp; Sheaf</strong></td>
+                  <td>Exact dense <code>B₁, B₂</code> (<code>||B₁B₂||_F &lt; 10⁻¹²</code>), <code>L₀, L₁, L₂</code>, Bianconi Dirac <code>𝒟² = diag(L₀, L₁, L₂)</code>, and Ghrist SO(2) sheaf Laplacian <code>L_ℱ = δ_ℱᵀδ_ℱ</code> (<code>H⁰</code> global-section gap).</td>
+                </tr>
+                <tr>
+                  <td><strong>Forman–Ricci &amp; Sinkhorn OT</strong></td>
+                  <td>Exact 2-complex edge curvature <code>κ_F(e) = 4 − d_u − d_v + 3f_e</code> and 25-iteration Sinkhorn–Knopp doubly-stochastic transport <code>P_ε</code> over BFS graph distances.</td>
+                </tr>
+                <tr>
+                  <td><strong>Operator Trees &amp; Non-Normal Gain</strong></td>
+                  <td>Real <code>n×n</code> matrix algebra (<code>∘</code>, <code>[A,B]</code>, <code>A(I−γBA)⁻¹</code>, <code>½{A,B}</code>, convex blend) Hurwitz-shifted via Francis QR eigenvalues. Exact degree-(6,6) Padé <code>‖e^{At}‖₂</code> vs equal-spectrum normal baseline <code>e^{αt}</code>, exact <code>‖(zI−A)⁻¹‖₂</code> pseudospectrum grid, and weak-tie selective resonance <code>S(ω)</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>O-Information &amp; Pearl <code>do(xᵢ)</code></strong></td>
+                  <td>Exact Gaussian <code>Ω = TC − DTC</code> over regularized sample covariance <code>Σ</code> (negative = synergy, positive = redundancy), and mutilated steady-state <code>do(x_i = 1)</code> vs observational regression <code>Σ_{·,i}/Σ_{i,i}</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Open Petri Nets &amp; Memory</strong></td>
+                  <td>Discrete structured-cospan firing with read/inhibitor arcs, minimal siphon/trap/confusion search (up to subset size 4), and first-order exponential Mori–Zwanzig memory <code>τż = x₀ − z</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Spatial Canvas Readout</strong></td>
+                  <td>Hand-made wave pattern formulas (CPPN / HyperNEAT readout) <em>inspired by</em> the named operators, advected smoothly along interpolated edge-tangent flow vectors. Not an exact PDE solution on ℝ².</td>
+                </tr>
+                <tr>
+                  <td><strong>Kosko SR &amp; Search Benchmarks</strong></td>
+                  <td>Kosko curve is an analytic Kramers-rate approximation with per-genome barrier <code>ΔU</code> (plus a 96-step stochastic double-well trace). Search benchmarks are small-budget seeded browser experiments, not proof of general scaling superiority.</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
